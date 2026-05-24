@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Farm Lab</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/panels.css">
+</head>
+<body>
+  <div class="app-container">
+    <main class="game-area">
+      <div id="canvas-container">
+        <div class="wheat-counter-overlay" aria-label="수확한 밀">
+          <img src="assets/wheat.png" alt="">
+          <strong data-wheat-count>0</strong>
+        </div>
+        <div class="coin-counter-overlay" aria-label="현재 코인">
+          <span>코인</span>
+          <strong data-coins>20</strong>
+        </div>
+        <canvas id="game-canvas"></canvas>
+      </div>
+      <div class="bottom-controls">
+        <button class="btn btn-primary" id="btn-run" type="button">실행</button>
+        <button class="btn btn-secondary" id="btn-step" type="button">한 단계</button>
+        <button class="btn btn-danger" id="btn-stop" type="button">정지</button>
+        <button class="btn btn-warning" id="btn-reset" type="button">로봇 위치</button>
+      </div>
+    </main>
+
+    <aside class="side-panel">
+      <header class="panel-header">
+        <h1>Code Farm Lab</h1>
+        <p class="subtitle">블록으로 배우는 농장 자동화</p>
+      </header>
+
+      <div class="panel-section mission-panel">
+        <h3 data-level-title>레벨 1: 첫 걸음</h3>
+        <div class="mission-bar">미션: <span class="highlight" data-level-mission>로봇을 목표 타일까지 이동하세요.</span></div>
+        <div class="mission-detail">파이썬 개념: <span data-level-concept></span></div>
+        <div class="mission-detail">힌트: <span data-level-hint></span></div>
+        <div class="mission-detail">필요 블록: <span data-level-required-blocks></span></div>
+        <div class="level-controls">
+          <button class="mini-btn" data-prev-level type="button">이전 레벨</button>
+          <button class="mini-btn" data-reset-level type="button">레벨 다시 시작</button>
+          <button class="mini-btn" data-next-level type="button">다음 레벨</button>
+          <button class="mini-btn danger-mini" data-reset-all type="button">전체 초기화</button>
+        </div>
+        <button class="main-start-btn" data-start-main-game type="button" hidden>게임 시작</button>
+      </div>
+
+      <nav class="side-tabs" aria-label="Side panel sections">
+        <button class="tab-btn active" data-tab-button="blocks" type="button">블록</button>
+        <button class="tab-btn" data-tab-button="program" type="button">프로그램</button>
+        <button class="tab-btn" data-tab-button="sell" type="button">판매</button>
+        <button class="tab-btn" data-tab-button="log" type="button">로그</button>
+      </nav>
+
+      <div class="panel-section block-shop tab-panel active" data-tab-panel="blocks">
+        <h3>블록 상점</h3>
+        <p class="shop-intro">상점에서 목적별 블록을 확인하고 구매하세요.</p>
+        <button class="shop-open-btn" data-open-shop type="button">블록 상점 열기</button>
+      </div>
+
+      <div class="panel-section program-area tab-panel" data-tab-panel="program">
+        <div class="section-title-row">
+          <h3>프로그램</h3>
+          <button class="mini-btn" data-clear-program type="button">프로그램 비우기</button>
+        </div>
+        <div class="quick-add">
+          <div class="quick-add-title">블록 추가</div>
+          <div class="owned-list compact-owned-list" data-program-owned-list></div>
+        </div>
+        <div class="program-list" data-program-list></div>
+      </div>
+
+      <div class="panel-section sell-panel tab-panel" data-tab-panel="sell">
+        <div class="section-title-row">
+          <h3>판매</h3>
+          <span class="market-timer" data-market-timer>--:--</span>
+        </div>
+        <p class="sell-intro">수확한 농작물을 현재 시세로 판매합니다.</p>
+        <div class="sell-crop-list" data-sell-crop-list></div>
+      </div>
+
+      <div class="panel-section log-area tab-panel" data-tab-panel="log">
+        <h3>로그</h3>
+        <div class="log-content">시스템 준비 완료...</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="shop-overlay hidden" data-shop-window>
+    <section class="shop-window" aria-label="Block Shop">
+      <header class="shop-window-header">
+        <div>
+          <p class="shop-kicker">블록 상점</p>
+          <h2>자동화 도구 선택</h2>
+        </div>
+        <button class="shop-close-btn" data-close-shop type="button">닫기</button>
+      </header>
+
+      <div class="shop-category-grid">
+        <section class="shop-category" data-shop-group="Movement">
+          <h3>이동</h3>
+          <p>로봇을 이동하거나 방향을 바꿉니다.</p>
+          <div class="shop-card-list" data-shop-category="Movement"></div>
+        </section>
+
+        <section class="shop-category" data-shop-group="Action">
+          <h3>작업</h3>
+          <p>심기, 수확, 물주기, 대기를 실행합니다.</p>
+          <div class="shop-card-list" data-shop-category="Action"></div>
+        </section>
+
+        <section class="shop-category" data-shop-group="Loop">
+          <h3>반복</h3>
+          <p>안쪽 블록을 여러 번 실행합니다.</p>
+          <div class="shop-card-list" data-shop-category="Loop"></div>
+        </section>
+
+        <section class="shop-category" data-shop-group="Condition">
+          <h3>조건</h3>
+          <p>조건이 맞을 때만 안쪽 블록을 실행합니다.</p>
+          <div class="shop-card-list" data-shop-category="Condition"></div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

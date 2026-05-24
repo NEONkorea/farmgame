@@ -1,0 +1,93 @@
+export const BLOCK_DEFINITIONS = [
+  {
+    id: 'move',
+    name: 'Move',
+    category: 'Movement',
+    cost: 0,
+    description: '로봇이 바라보는 방향으로 한칸 이동합니다.',
+    codePreview: 'move()',
+    commandType: 'move',
+  },
+  {
+    id: 'turn_left',
+    name: 'Turn Left',
+    category: 'Movement',
+    cost: 0,
+    description: '로봇이 왼쪽으로 90도 회전합니다.',
+    codePreview: 'turn_left()',
+    commandType: 'turn_left',
+  },
+  {
+    id: 'turn_right',
+    name: 'Turn Right',
+    category: 'Movement',
+    cost: 0,
+    description: '로봇이 오른쪽으로 90도 회전합니다.',
+    codePreview: 'turn_right()',
+    commandType: 'turn_right',
+  },
+  {
+    id: 'wait',
+    name: 'Wait',
+    category: 'Utility',
+    cost: 5,
+    description: '1초 동안 기다립니다.',
+    codePreview: 'wait(1)',
+    commandType: 'wait',
+  },
+  {
+    id: 'plant_wheat',
+    name: 'Plant Wheat',
+    category: 'Farming',
+    cost: 5,
+    description: '현재 칸에 밀을 심습니다.',
+    codePreview: 'plant("wheat")',
+    commandType: 'plant_wheat',
+  },
+  {
+    id: 'harvest',
+    name: 'Harvest',
+    category: 'Farming',
+    cost: 6,
+    description: '현재 칸의 작물을 수확합니다.',
+    codePreview: 'harvest()',
+    commandType: 'harvest',
+  },
+  {
+    id: 'water',
+    name: 'Water',
+    category: 'Farming',
+    cost: 0,
+    description: '현재 칸에 물을 줍니다. 작물 성장은 시간 기반으로 진행됩니다.',
+    codePreview: 'water()',
+    commandType: 'water',
+  },
+  {
+    id: 'repeat_5',
+    name: 'Repeat 5',
+    category: 'Control',
+    cost: 30,
+    description: '안쪽 블록을 5번 반복 실행합니다.',
+    codePreview: 'for i in range(5):',
+    commandType: 'repeat',
+    repeatCount: 5,
+    hasChildren: true,
+  },
+  {
+    id: 'if_crop_ready',
+    name: 'If Crop Ready',
+    category: 'Control',
+    cost: 25,
+    description: '현재 칸의 작물이 다 자랐을 때만 안쪽 블록을 실행합니다.',
+    codePreview: 'if crop_ready():',
+    commandType: 'if',
+    hasChildren: true,
+    conditionType: 'crop_ready',
+  },
+];
+
+export const FREE_BLOCK_IDS = ['move', 'turn_left', 'turn_right'];
+
+export function getBlockDefinition(blockId) {
+  return BLOCK_DEFINITIONS.find((block) => block.id === blockId);
+}

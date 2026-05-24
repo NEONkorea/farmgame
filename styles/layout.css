@@ -1,0 +1,177 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  min-width: 0;
+}
+
+.game-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+}
+
+#canvas-container {
+  flex-grow: 1;
+  width: 100%;
+  min-height: 0;
+  position: relative;
+  background: radial-gradient(circle, #1e2233 0%, #0c0d12 100%);
+}
+
+.wheat-counter-overlay,
+.coin-counter-overlay {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.wheat-counter-overlay {
+  top: 14px;
+  left: 16px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 76px;
+  padding: 9px 10px 8px;
+}
+
+.wheat-counter-overlay img {
+  width: 48px;
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.42));
+}
+
+.wheat-counter-overlay strong {
+  color: #ffffff;
+  font-size: 1.28rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.45),
+    0 0 10px rgba(0, 0, 0, 0.35);
+}
+
+.coin-counter-overlay {
+  top: 16px;
+  right: 16px;
+  display: grid;
+  min-width: 92px;
+  border: 1px solid rgba(0, 210, 255, 0.30);
+  border-radius: 8px;
+  background: rgba(10, 13, 22, 0.72);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  color: #aab2d0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 8px 10px;
+  backdrop-filter: blur(6px);
+}
+
+.coin-counter-overlay strong {
+  display: block;
+  margin-top: 2px;
+  color: #facc15;
+  font-size: 1.05rem;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes drone-hover {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0) scaleX(var(--drone-facing));
+  }
+
+  50% {
+    transform: translate(-50%, -50%) translateY(-6px) scaleX(var(--drone-facing));
+  }
+}
+
+.drone-firework-particle {
+  position: absolute;
+  z-index: 4;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--firework-color);
+  box-shadow: 0 0 14px var(--firework-color);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: drone-firework 720ms ease-out forwards;
+}
+
+@keyframes drone-firework {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+
+  72% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      translate(var(--firework-x), var(--firework-y))
+      scale(0.1);
+  }
+}
+
+.bottom-controls {
+  min-height: 70px;
+  background-color: rgba(10, 11, 15, 0.9);
+  border-top: 1px solid #2a2d3e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 0 20px;
+}
+
+@media (max-width: 1100px) {
+  .app-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .game-area {
+    min-height: 640px;
+  }
+
+  #canvas-container {
+    height: 570px;
+    flex-grow: 0;
+  }
+
+  .bottom-controls {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .game-area {
+    min-height: 520px;
+  }
+
+  #canvas-container {
+    height: 440px;
+  }
+
+  .bottom-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
